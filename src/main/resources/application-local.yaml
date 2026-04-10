@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/payment}
+    username: ${SPRING_DATASOURCE_USERNAME:payment_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:payment_password}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: none
+payment:
+  mock:
+    mode: ${PAYMENT_MOCK_MODE:success}   # success|fail|random
+    delay-ms: ${PAYMENT_MOCK_DELAY_MS:800}
+
