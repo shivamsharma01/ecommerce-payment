@@ -31,9 +31,6 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
-  flyway:
-    enabled: true
-
 payment:
   mock:
     mode: ${PAYMENT_MOCK_MODE:success}   # success|fail|random
