@@ -5,6 +5,7 @@ import com.mcart.payment.dto.ChargeResponse;
 import com.mcart.payment.entity.PaymentEntity;
 import com.mcart.payment.repository.PaymentRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +15,7 @@ import java.util.Random;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class PaymentService {
 
     private final PaymentRepository paymentRepository;
@@ -49,6 +51,8 @@ public class PaymentService {
         entity.setCreatedAt(Instant.now());
 
         PaymentEntity saved = paymentRepository.save(entity);
+        log.info("Charge recorded orderRef={} amountMinor={} status={} paymentId={}",
+                saved.getOrderId(), saved.getAmount(), saved.getStatus(), saved.getPaymentId());
         return new ChargeResponse(saved.getStatus(), saved.getPaymentId().toString());
     }
 }
